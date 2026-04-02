@@ -1,0 +1,395 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+:root {
+    --black: #08090b;
+    --dark: #121418;
+    --card-bg: #1c1f26;
+    --blue: #3b82f6;
+    --blue-glow: rgba(59, 130, 246, 0.5);
+    --green: #10b981;
+    --text: #f8fafc;
+    --text-dim: #94a3b8;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body { 
+    background: var(--black); 
+    color: var(--text); 
+    font-family: 'Inter', sans-serif; 
+    margin: 0; 
+    overflow-x: hidden;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+
+/* --- HEADER --- */
+.header { 
+    background: rgba(18, 20, 24, 0.8); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 12px 0; 
+    border-bottom: 1px solid rgba(255,255,255,0.05); 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+}
+
+.header-inner { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo i { color: var(--blue); font-size: 1.5rem; filter: drop-shadow(0 0 8px var(--blue-glow)); }
+.logo h1 { font-size: 1.2rem; font-weight: 800; text-transform: uppercase; letter-spacing: -1px; margin: 0; }
+.logo span { color: var(--blue); }
+
+.main-nav a { 
+    color: var(--text-dim); 
+    text-decoration: none; 
+    margin-left: 25px; 
+    font-weight: 600; 
+    font-size: 0.9rem;
+    transition: var(--transition);
+    position: relative;
+}
+
+.main-nav a:hover, .main-nav a.active { color: var(--blue); }
+
+.main-nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; left: 0;
+    width: 100%; height: 2px;
+    background: var(--blue);
+    box-shadow: 0 0 10px var(--blue-glow);
+}
+
+/* --- SEÇÃO EXPANSÍVEL --- */
+.expandable-section { margin-bottom: 40px; }
+
+.expand-btn { 
+    width: 100%; 
+    background: var(--dark); 
+    border: 1px solid rgba(255,255,255,0.05); 
+    color: var(--text-dim); 
+    padding: 14px; 
+    border-radius: 16px; 
+    cursor: pointer; 
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+
+.expand-btn:hover { 
+    background: var(--card-bg);
+    border-color: var(--blue);
+    color: var(--text);
+}
+
+.expand-content { 
+    max-height: 0; overflow: hidden; 
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+    background: rgba(28, 31, 38, 0.5); 
+    border-radius: 0 0 20px 20px;
+}
+
+.expand-content.active { max-height: 600px; padding: 25px; border: 1px solid rgba(255,255,255,0.05); border-top: none; }
+
+.top-widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+.mini-card { 
+    background: var(--dark); 
+    padding: 25px; 
+    border-radius: 24px; 
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* --- CALENDÁRIO --- */
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 15px; }
+
+.day-cell { 
+    aspect-ratio: 1; 
+    display: flex; align-items: center; justify-content: center; 
+    background: rgba(255,255,255,0.03); 
+    border-radius: 12px; 
+    font-size: 0.85rem; 
+    cursor: pointer; 
+    transition: var(--transition);
+}
+
+.day-cell.trained { 
+    background: var(--green); 
+    color: #064e3b; 
+    font-weight: 800; 
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+/* --- TREINOS (O FOCO DAS IMAGENS) --- */
+.section-header { display: flex; justify-content: space-between; align-items: flex-end; margin: 50px 0 30px; }
+.title-group h2 { font-size: 2.5rem; font-weight: 800; letter-spacing: -1.5px; margin: 0; }
+
+.workouts-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+    gap: 30px; 
+}
+
+.workout-card { 
+    height: 450px; 
+    border-radius: 32px; 
+    position: relative; 
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255,255,255,0.05);
+    display: flex; 
+    align-items: flex-end; 
+
+    /* AJUSTE FIXO PARA AS IMAGENS */
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.workout-card:hover { 
+    transform: translateY(-12px);
+    border-color: var(--blue);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.card-content { 
+    padding: 30px; 
+    width: 100%; 
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    /* Gradiente para garantir que o texto apareça sobre qualquer foto */
+    background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.95) 90%); 
+    box-sizing: border-box;
+}
+
+.day-tag { 
+    background: var(--blue);
+    width: fit-content;
+    padding: 6px 14px; 
+    border-radius: 10px; 
+    font-size: 0.7rem; 
+    font-weight: 800; 
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.workout-card h4 { font-size: 1.8rem; font-weight: 800; margin: 0 0 10px 0; color: #fff; }
+
+.info-row { display: flex; gap: 15px; margin-bottom: 20px; color: #cbd5e1; font-size: 0.9rem; }
+.info-row i { color: var(--blue); }
+
+.btn-main { 
+    width: 100%; 
+    padding: 16px; 
+    border-radius: 16px; 
+    border: none; 
+    background: #fff; 
+    color: #000; 
+    font-weight: 800; 
+    text-transform: uppercase;
+    cursor: pointer; 
+    transition: var(--transition);
+}
+
+.btn-main:hover { background: var(--blue); color: #fff; }
+
+.workout-card.is-done .btn-main { 
+    background: var(--green); 
+    color: #fff; 
+}
+
+/* --- NUTRICAO --- */
+.nutrition-banner { 
+    margin-top: 60px; 
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); 
+    padding: 35px; 
+    border-radius: 30px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border: 1px solid rgba(59, 130, 246, 0.2); 
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.nutrition-banner:hover { transform: scale(1.02); }
+/* ============================================================
+   MELHORIAS VISUAIS: IMC, CALENDÁRIO E FOCO (SEM ALTERAR O ANTERIOR)
+   ============================================================ */
+
+/* Estilização dos Inputs de Biometria */
+.bio-inputs .field input {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: var(--text) !important;
+    padding: 12px;
+    border-radius: 12px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.bio-inputs .field input:focus {
+    border-color: var(--blue) !important;
+    background: rgba(59, 130, 246, 0.05) !important;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+}
+
+/* Resultado do IMC com Design Premium */
+.imc-result {
+    margin-top: 15px;
+    padding: 18px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(18, 20, 24, 0.4));
+    border-radius: 16px;
+    border: 1px dashed rgba(59, 130, 246, 0.3);
+    text-align: center;
+    color: var(--text-dim);
+}
+
+.imc-result strong {
+    color: var(--blue);
+    font-size: 1.4rem;
+    text-shadow: 0 0 10px var(--blue-glow);
+}
+
+/* Refinamento da Navegação do Calendário */
+.cal-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 5px;
+}
+
+#monthLabel {
+    font-weight: 800;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.cal-weekdays span {
+    color: var(--blue);
+    opacity: 0.6;
+}
+
+/* Efeito nas células do calendário */
+.day-cell {
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.day-cell:hover {
+    background: rgba(59, 130, 246, 0.15) !important;
+    border-color: var(--blue);
+    transform: translateY(-2px);
+    color: #fff;
+}
+
+/* Status extras para o calendário */
+.day-cell.rest { border: 1px solid rgba(59, 130, 246, 0.4); color: var(--blue); }
+.day-cell.missed { border: 1px solid rgba(239, 68, 68, 0.4); color: #ef4444; }
+
+/* Seletor de Foco Estilizado */
+.focus-selector {
+    background: var(--dark);
+    padding: 8px 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.focus-selector select {
+    background: transparent;
+    border: none;
+    color: var(--blue);
+    font-weight: 800;
+    cursor: pointer;
+    outline: none;
+    padding: 5px;
+    appearance: none; /* Remove a seta padrão para um look mais clean */
+}
+
+/* Ajuste no Banner de Nutrição para suportar os novos ícones */
+#displayFocus {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blue);
+}
+/* CONTAINER DO IMC MELHORADO */
+.imc-container {
+    margin: 20px 0;
+    position: relative;
+}
+
+.imc-visual-bar {
+    height: 8px;
+    width: 100%;
+    background: #2d3139;
+    border-radius: 10px;
+    display: flex;
+    position: relative;
+    overflow: visible;
+}
+
+.bar-segment { height: 100%; }
+.bar-segment.low { width: 30%; border-radius: 10px 0 0 10px; background: #3b82f6; opacity: 0.5; }
+.bar-segment.normal { width: 40%; background: var(--green); }
+.bar-segment.high { width: 30%; border-radius: 0 10px 10px 0; background: #ef4444; opacity: 0.5; }
+
+/* Ponteiro que se move */
+.imc-pointer {
+    position: absolute;
+    top: -5px;
+    left: 0%; /* Será controlado pelo JS */
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border: 3px solid var(--black);
+    border-radius: 50%;
+    transition: left 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2;
+    box-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+.imc-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.imc-result-v2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: rgba(255,255,255,0.03);
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.imc-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.imc-status-tag {
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    background: var(--blue);
+    color: #fff;
+}

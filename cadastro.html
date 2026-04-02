@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="cadastro.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Cadastro</h2>
+
+        <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" placeholder="Nome">
+        </div>
+        <div class="field">
+            <label for="dataNascimento">Data de nascimento</label>
+            <input id="dataNascimento" type="date" placeholder="Data de nascimento">
+        </div>
+        <div class="field">
+            <label for="email">Email</label>
+            <input id="email" placeholder="Email">
+        </div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label for="cpf">CPF</label>
+                <input id="cpf" placeholder="CPF">
+            </div>
+            <div class="field">
+                <label for="telefone">Telefone</label>
+                <input id="telefone" placeholder="Telefone">
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="endereco">Endereço</label>
+            <input id="endereco" placeholder="Endereço">
+        </div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label for="altura">Altura (m)</label>
+                <input id="altura" type="number" placeholder="Altura (m)">
+            </div>
+            <div class="field">
+                <label for="peso">Peso (kg)</label>
+                <input id="peso" type="number" placeholder="Peso (kg)">
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="genero">Gênero</label>
+            <select id="genero">
+                <option value="" disabled selected>Selecione</option>
+                <option value="masculino">Masculino</option>
+                <option value="feminino">Feminino</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="usuario">Usuário</label>
+            <input id="usuario" type="usuario" placeholder="Usuario">
+        </div>
+        <div class="form-grid">
+            <div class="field">
+                <label for="password">Senha</label>
+                <input id="password" type="password" placeholder="Senha">
+            </div>
+            <div class="field">
+                <label for="confirmPassword">Confirmar senha</label>
+                <input id="confirmPassword" type="password" placeholder="Confirmar senha">
+            </div>
+        </div>
+
+        <button onclick="register()">Cadastrar</button>
+
+        <p id="msg" class="msg"></p>
+    </div>
+
+   <script>
+    function validateEmail(email) {
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return regex.test(email);
+    }
+
+    function validateCPF(cpf) {
+        const onlyDigits = cpf.replace(/\D/g, '');
+        if (onlyDigits.length !== 11 || /^(\d)\1{10}$/.test(onlyDigits)) {
+            return false;
+        }
+
+        const pad = onlyDigits.split('').map(Number);
+
+        const calc = (pos) => {
+            let sum = 0;
+            for (let i = 0; i < pos; i++) {
+                sum += pad[i] * ((pos + 1) - i);
+            }
+            let result = (sum * 10) % 11;
+            return result >= 10 ? 0 : result;
+        };
+
+        if (calc(9) !== pad[9] || calc(10) !== pad[10]) {
+            return false;
+        }
+
+        return true;
+    }
+
+    function validatePhone(phone) {
+        const onlyDigits = phone.replace(/\D/g, '');
+        const regex = /^\d{10,11}$/;
+        return regex.test(onlyDigits);
+    }
+    async function register() {
+        const nome = document.getElementById("nome");
+        const email = document.getElementById("email");
+        const cpf = document.getElementById("cpf");
+        const telefone = document.getElementById("telefone");
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const msg = document.getElementById("msg");
+        msg.innerText = "";
+        if (!nome.value || !email.value || !cpf.value || !telefone.value || !password.value || !confirmPassword.value) {
+            msg.innerText = "Preencha todos os campos obrigatórios.";
+            msg.style.color = "#e9475f";
+            return;
+        }
+
+        if (nome.value.trim().length < 3) {
+            msg.innerText = "O nome deve conter pelo menos 3 caracteres.";
+            msg.style.color = "#e9475f";
+            return;
+        }
+
+        if (!validateEmail(email.value.trim())) {
+            msg.innerText = "E-mail inválido.";
+            msg.style.color = "#e9475f";
+            return;
+        }
+
+        if (!validateCPF(cpf.value.trim())) {
+            msg.innerText = "CPF inválido.";
+            msg.style.color = "#e9475f";
+            return;
+        }
+
+        if (!validatePhone(telefone.value.trim())) {
+            msg.innerText = "Telefone inválido. Use 10 ou 11 dígitos.";
+            msg.style.color = "#e9475f";
+            return;
+        }
+
+        if (password.value !== confirmPassword.value) {
+            msg.innerText = "As senhas não conferem.";
+            msg.style.color = "#e9475f";
+            return;
+        }
+        const userData = {
+            nome: nome.value.trim(),
+            email: email.value.trim(),
+            cpf: cpf.value.replace(/\D/g, ''),
+            telefone: telefone.value.replace(/\D/g, ''),
+            endereco: document.getElementById("endereco")?.value || "",
+            altura: parseFloat(document.getElementById("altura")?.value) || 0,
+            peso: parseFloat(document.getElementById("peso")?.value) || 0,
+            genero: document.getElementById("genero")?.value || "",
+            password: password.value
+        };
+
+        try {
+            const res = await fetch("http://localhost:8080/users", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(userData)
+            });
+
+            if (res.ok) {
+                const firstName = nome.value.trim().split(' ')[0];
+                localStorage.setItem("userName", firstName);
+                localStorage.setItem("userEmail", email.value.trim());
+
+                msg.innerText = `Olá, ${firstName}! Cadastrado com sucesso.`;
+                msg.style.color = "#2d8e3c";
+
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1500);
+            } else {
+                msg.innerText = "Erro: E-mail ou CPF já cadastrados.";
+                msg.style.color = "#e9475f";
+            }
+        } catch (error) {
+            msg.innerText = "Erro de conexão com o servidor.";
+            msg.style.color = "#e9475f";
+            console.error("Erro no Fetch:", error);
+        }
+    }
+</script>
+
+</body>
+
+</html>

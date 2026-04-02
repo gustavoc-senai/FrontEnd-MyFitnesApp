@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Fitness | Dashboard Pro</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <i class="fas fa-bolt"></i>
+            <h1>My<span>Fitness</span></h1>
+        </div>
+        <nav class="main-nav">
+            <a href="home.html"><i class="fas fa-home"></i> Home</a>
+            <a href="dashboard.html" class="active"><i class="fas fa-dumbbell"></i> Treinos</a>
+            <a href="nutricao.html"><i class="fas fa-apple-alt"></i> Nutrição</a>
+            <a href="#" id="logout" class="logout-link">Sair</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    
+    <div class="expandable-section">
+        <button class="expand-btn" onclick="toggleExpand()">
+            <span id="expandText"><i class="fas fa-chevron-down"></i> Ver Biometria e Calendário</span>
+        </button>
+        
+        <div id="expandContent" class="expand-content">
+            <div class="top-widgets">
+                <div class="mini-card bio-card">
+    <h4><i class="fas fa-heartbeat"></i> Sua Biometria</h4>
+    <div class="bio-inputs">
+        <div class="field">
+            <label>Peso (kg)</label>
+            <input type="number" id="inputPeso" placeholder="00" oninput="saveBio()">
+        </div>
+        <div class="field">
+            <label>Altura (m)</label>
+            <input type="number" id="inputAltura" placeholder="0.00" oninput="saveBio()">
+        </div>
+    </div>
+    
+    <div class="imc-container">
+        <div class="imc-visual-bar">
+            <div id="imcPointer" class="imc-pointer"></div>
+            <div class="bar-segment low"></div>
+            <div class="bar-segment normal"></div>
+            <div class="bar-segment high"></div>
+        </div>
+        <div class="imc-labels">
+            <span>Abaixo</span>
+            <span>Ideal</span>
+            <span>Acima</span>
+        </div>
+    </div>
+
+    <div class="imc-result-v2">
+        <span class="imc-number" id="imcValue">--</span>
+        <span class="imc-status-tag" id="imcStatus">Aguardando dados</span>
+    </div>
+</div>
+
+                <div class="mini-card cal-card">
+                    <div class="cal-nav">
+                        <button onclick="changeMonth(-1)"><i class="fas fa-angle-left"></i></button>
+                        <span id="monthLabel">Março 2026</span>
+                        <button onclick="changeMonth(1)"><i class="fas fa-angle-right"></i></button>
+                    </div>
+                    <div class="cal-weekdays">
+                        <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+                    </div>
+                    <div class="cal-grid" id="calendarGrid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <div class="title-group">
+            <h2 id="greeting">Olá, Atleta</h2>
+            <p id="currentDate">--</p>
+        </div>
+        <div class="focus-selector">
+            <label>Foco do Plano:</label>
+            <select id="planFocus" onchange="updateFocus(this.value)">
+                <option value="Hipertrofia"> Hipertrofia</option>
+                <option value="Definição"> Definição</option>
+                <option value="Emagrecimento"> Emagrecimento</option>
+            </select>
+        </div>
+    </div>
+
+    <section class="workouts-grid" id="workoutsGrid"></section>
+
+    <div class="nutrition-banner" onclick="window.location.href='nutricao.html'">
+        <div class="banner-text">
+            <h4><i class="fas fa-utensils"></i> Guia Nutricional</h4>
+            <p>Veja sua dieta personalizada para <strong><span id="displayFocus">Hipertrofia</span></strong>.</p>
+        </div>
+        <i class="fas fa-arrow-right"></i>
+    </div>
+
+</main>
+
+<script>
+const userEmail = localStorage.getItem("userEmail") || "user";
+const userKey = userEmail.replace(/[^a-zA-Z0-9]/g, '');
+
+// Versão atualizada para resetar caches antigos e aplicar novos ícones/imagens
+const APP_VERSION = "3.2"; 
+
+const defaultWorkouts = [
+    { title: "Membros Inferiores", when: "Segunda", sets: "4x10", calories: 450, status: "Pendente", image: "imagens/treinoPernaGluteo.jpg", desc: "Foco em quadríceps e glúteos." },
+    { title: "Peito & Tríceps", when: "Terça", sets: "4x12", calories: 380, status: "Pendente", image: "imagens/treinoPeitoTriceps.jpg", desc: "Supino reto e tríceps corda." },
+    { title: "Cardio HIIT", when: "Quarta", sets: "30 min", calories: 500, status: "Pendente", image: "imagens/treinoCardio.jpg", desc: "Corrida intervalada na esteira." },
+    { title: "Costas & Bíceps", when: "Quinta", sets: "4x10", calories: 400, status: "Pendente", image: "imagens/treinoCosta.jpg", desc: "Puxada frente e rosca direta." },
+    { title: "Ombros & Pernas", when: "Sexta", sets: "4x12", calories: 420, status: "Pendente", image: "imagens/treinoOmbrosPernas.jpg", desc: "Desenvolvimento e agachamento sumô." },
+    { title: "Full Body Elite", when: "Sábado", sets: "3x15", calories: 550, status: "Pendente", image: "imagens/treinoFullBody.jpg", desc: "Circuito com exercícios compostos." }
+];
+
+// Lógica de atualização de versão
+if (localStorage.getItem(`app_version_${userKey}`) !== APP_VERSION) {
+    localStorage.setItem(`workouts_${userKey}`, JSON.stringify(defaultWorkouts));
+    localStorage.setItem(`app_version_${userKey}`, APP_VERSION);
+}
+
+let workouts = JSON.parse(localStorage.getItem(`workouts_${userKey}`)) || defaultWorkouts;
+let history = JSON.parse(localStorage.getItem(`history_${userKey}`)) || {};
+let currentViewDate = new Date();
+
+function toggleExpand() {
+    const content = document.getElementById("expandContent");
+    const btnText = document.getElementById("expandText");
+    content.classList.toggle("active");
+    btnText.innerHTML = content.classList.contains("active") ? 
+        '<i class="fas fa-chevron-up"></i> Fechar Painel' : 
+        '<i class="fas fa-chevron-down"></i> Ver Biometria e Calendário';
+}
+
+function updateUI() {
+    document.getElementById("greeting").innerText = `Olá, ${localStorage.getItem("userName") || 'Atleta'}!`;
+    document.getElementById("currentDate").innerText = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+    
+    // Recupera o foco e atualiza com ícones
+    const focus = localStorage.getItem(`focus_${userKey}`) || "Hipertrofia";
+    document.getElementById("planFocus").value = focus;
+    updateFocus(focus); 
+
+    renderWorkouts();
+    renderCalendar();
+}
+
+function renderWorkouts() {
+    const grid = document.getElementById("workoutsGrid");
+    grid.innerHTML = workouts.map((w, i) => `
+        <article class="workout-card ${w.status === 'Concluído' ? 'is-done' : ''}" style="background-image: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.1)), url('${w.image}')">
+            <div class="card-content">
+                <span class="day-tag">${w.when}</span>
+                <h4>${w.title}</h4>
+                <p class="desc-text">${w.desc}</p>
+                <div class="info-row">
+                    <span><i class="fas fa-layer-group"></i> ${w.sets}</span>
+                    <span><i class="fas fa-fire"></i> ${w.calories} kcal</span>
+                </div>
+                <button onclick="toggleWorkout(${i})" class="btn-main">
+                    ${w.status === 'Concluído' ? '<i class="fas fa-check"></i> FEITO' : 'CONCLUIR TREINO'}
+                </button>
+            </div>
+        </article>
+    `).join('');
+}
+
+function toggleWorkout(i) {
+    workouts[i].status = workouts[i].status === 'Pendente' ? 'Concluído' : 'Pendente';
+    const today = new Date().toISOString().split('T')[0];
+    
+    if(workouts[i].status === 'Concluído') {
+        history[today] = 'trained'; // ISSO MARCA O CALENDÁRIO AUTOMATICAMENTE
+    } else {
+        delete history[today]; // Se desmarcar o treino, limpa o calendário
+    }
+    
+    save();
+    updateUI();
+}
+
+function renderCalendar() {
+    const grid = document.getElementById("calendarGrid");
+    const label = document.getElementById("monthLabel");
+    grid.innerHTML = "";
+    const year = currentViewDate.getFullYear();
+    const month = currentViewDate.getMonth();
+    label.innerText = currentViewDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const lastDate = new Date(year, month + 1, 0).getDate();
+
+    for(let i=0; i<firstDay; i++) grid.innerHTML += `<div></div>`;
+    for(let d=1; d<=lastDate; d++) {
+        const dStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const status = history[dStr] || "";
+        grid.innerHTML += `<div class="day-cell ${status}" onclick="cycleDay('${dStr}')">${d}</div>`;
+    }
+}
+
+function cycleDay(date) {
+    const currentStatus = history[date];
+    
+    if (!currentStatus) {
+        history[date] = 'trained'; // Primeiro clique: Treinei (Verde)
+    } else if (currentStatus === 'trained') {
+        history[date] = 'rest';    // Segundo clique: Descanso (Azul)
+    } else if (currentStatus === 'rest') {
+        history[date] = 'missed';  // Terceiro clique: Faltei (Vermelho)
+    } else {
+        delete history[date];      // Quarto clique: Limpar
+    }
+    
+    save();           // Salva no LocalStorage
+    renderCalendar(); // Atualiza o visual na hora
+}
+
+function changeMonth(dir) {
+    currentViewDate.setMonth(currentViewDate.getMonth() + dir);
+    renderCalendar();
+}
+
+function saveBio() {
+    const p = document.getElementById("inputPeso").value;
+    const a = document.getElementById("inputAltura").value;
+    localStorage.setItem(`bio_${userKey}`, JSON.stringify({p, a}));
+    if(p && a) {
+        const imc = (p / (a*a)).toFixed(1);
+        document.getElementById("imcValue").innerText = imc;
+        document.getElementById("imcStatus").innerText = imc < 25 ? "(Normal)" : "(Atenção)";
+    }
+}
+
+// FUNÇÃO ATUALIZADA COM ÍCONES DINÂMICOS
+function updateFocus(val) {
+    const icons = {
+        "Hipertrofia": "<i class='fas fa-fire'></i> Hipertrofia",
+        "Definição": "<i class='fas fa-bolt'></i> Definição",
+        "Emagrecimento": "<i class='fas fa-weight'></i> Emagrecimento"
+    };
+    localStorage.setItem(`focus_${userKey}`, val);
+    document.getElementById("displayFocus").innerHTML = icons[val] || val;
+}
+
+function save() {
+    localStorage.setItem(`workouts_${userKey}`, JSON.stringify(workouts));
+    localStorage.setItem(`history_${userKey}`, JSON.stringify(history));
+}
+
+// Inicialização
+const b = JSON.parse(localStorage.getItem(`bio_${userKey}`));
+if(b) { 
+    document.getElementById("inputPeso").value = b.p; 
+    document.getElementById("inputAltura").value = b.a; 
+    saveBio(); 
+}
+updateUI();
+
+document.getElementById("logout").onclick = (e) => {
+    e.preventDefault();
+    localStorage.clear();
+    location.href="login.html";
+};
+</script>
+</body>
+</html>

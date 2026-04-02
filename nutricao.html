@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrição Saudável - My Fitness</title>
+    <link rel="stylesheet" href="nutricao.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-apple-whole"></i>
+                <h1>My<span>Fitness</span></h1>
+            </div>
+            <nav id="mainNav">
+                <a href="home.html">Home</a>
+                <a href="treinos.html">Treinos</a>
+                <a href="nutricao.html" class="active">Nutrição</a>
+                <a href="comunidade.html">Comunidade</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <section class="hero-nutricao">
+            <div class="hero-overlay">
+                <div class="hero-text">
+                    <span class="badge">Combustível para o Corpo</span>
+                    <h2>Nutrição Inteligente</h2>
+                    <p>Aprenda a equilibrar seus macros e descubra como a alimentação certa pode acelerar seus resultados na academia.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-grid">
+            <article class="nutri-card">
+                <div class="icon-header">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3>Macronutrientes</h3>
+                <p>O segredo está no equilíbrio entre proteínas, carboidratos e gorduras boas.</p>
+                <ul class="nutri-list">
+                    <li><i class="fas fa-fire-alt"></i> Macros para Ganho de Massa</li>
+                    <li><i class="fas fa-leaf"></i> Dieta para Perda de Gordura</li>
+                    <li><i class="fas fa-balance-scale"></i> Manutenção e Performance</li>
+                </ul>
+            </article>
+
+            <article class="nutri-card highlight">
+                <div class="icon-header">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3>Planos de Refeição</h3>
+                <p>Cardápios semanais práticos e customizáveis para o seu dia a dia corrido.</p>
+                <ul class="nutri-list">
+                    <li><i class="fas fa-clock"></i> Pré e Pós-treino Ideais</li>
+                    <li><i class="fas fa-carrot"></i> Opções Vegetarianas</li>
+                    <li><i class="fas fa-bread-slice"></i> Guia Low-Carb</li>
+                </ul>
+            </article>
+
+            <article class="nutri-card">
+                <div class="icon-header">
+                    <i class="fas fa-droplet"></i>
+                </div>
+                <h3>Hidratação & Vitalidade</h3>
+                <p>Mantenha sua performance alta com o abastecimento correto de água e eletrólitos.</p>
+                <ul class="nutri-list">
+                    <li><i class="fas fa-tint"></i> Cálculo de Ingestão Diária</li>
+                    <li><i class="fas fa-mug-hot"></i> Chás e Bebidas Naturais</li>
+                    <li><i class="fas fa-bolt"></i> Reposição em Treinos Intensos</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="callout-nutri">
+            <div class="callout-content">
+                <i class="fas fa-quote-left"></i>
+                <h3>"Seu corpo é seu templo, cuide do que você coloca nele."</h3>
+                <p>Acompanhe sua ingestão calórica diária em tempo real pelo seu painel.</p>
+                <a href="dashboard.html" class="btn-primary">Ver Macros no Dashboard</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 <strong>My Fitness</strong>. Saúde e sabor em cada detalhe.</p>
+    </footer>
+
+    <script>
+        document.getElementById("logoutBtn").addEventListener("click", (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+</html>

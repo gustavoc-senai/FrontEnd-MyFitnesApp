@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunidade - My Fitness</title>
+    <link rel="stylesheet" href="comunidade.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-users"></i>
+                <h1>My<span>Fitness</span></h1>
+            </div>
+            <nav id="mainNav">
+                <a href="home.html">Home</a>
+                <a href="treinos.html">Treinos</a>
+                <a href="nutricao.html">Nutrição</a>
+                <a href="comunidade.html" class="active">Comunidade</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <section class="hero-comunidade">
+            <div class="hero-overlay">
+                <div class="hero-text">
+                    <span class="badge">Conexão Atleta</span>
+                    <h2>Nossa Comunidade</h2>
+                    <p>Conecte-se com outros atletas, compartilhe suas marcas e participe de desafios exclusivos.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-grid">
+            <article class="comunidade-card">
+                <div class="icon-circle"><i class="fas fa-comments"></i></div>
+                <h3>Fóruns de Discussão</h3>
+                <p>Debata técnicas, suplementos e treinos com atletas do mesmo nível.</p>
+                <ul class="comunidade-list">
+                    <li><i class="fas fa-check"></i> Novos tópicos diariamente</li>
+                    <li><i class="fas fa-check"></i> Q&A com treinadores</li>
+                    <li><i class="fas fa-check"></i> Feedback em tempo real</li>
+                </ul>
+            </article>
+
+            <article class="comunidade-card">
+                <div class="icon-circle highlight"><i class="fas fa-trophy"></i></div>
+                <h3>Desafios Semanais</h3>
+                <p>Participe de competições saudáveis e compare seu desempenho.</p>
+                <ul class="comunidade-list">
+                    <li><i class="fas fa-check"></i> Desafio de consistência</li>
+                    <li><i class="fas fa-check"></i> Maratona de treinos</li>
+                    <li><i class="fas fa-check"></i> Badges exclusivas</li>
+                </ul>
+            </article>
+
+            <article class="comunidade-card">
+                <div class="icon-circle"><i class="fas fa-video"></i></div>
+                <h3>Eventos ao Vivo</h3>
+                <p>Webinars e lives com especialistas em esporte e nutrição.</p>
+                <ul class="comunidade-list">
+                    <li><i class="fas fa-check"></i> Treinos guiados</li>
+                    <li><i class="fas fa-check"></i> Palestras motivacionais</li>
+                    <li><i class="fas fa-check"></i> Sessões de alongamento</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="callout-comunidade">
+            <div class="callout-inner">
+                <h3>Inspire e seja inspirado</h3>
+                <p>Crie seu perfil, poste suas fotos de treino e ganhe destaque no mural da semana.</p>
+                <a href="dashboard.html" class="btn-primary">Acessar Meu Perfil</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 <strong>My Fitness</strong>. Cresça junto com a comunidade.</p>
+    </footer>
+
+    <script>
+        document.getElementById("logoutBtn").addEventListener("click", (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+</html>

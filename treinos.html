@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinos Personalizados - My Fitness</title>
+    <link rel="stylesheet" href="treinos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                <h1>My<span>Fitness</span></h1>
+            </div>
+            <nav id="mainNav">
+                <a href="home.html">Home</a>
+                <a href="treinos.html" class="active">Treinos</a>
+                <a href="nutricao.html">Nutrição</a>
+                <a href="comunidade.html">Comunidade</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <section class="hero-treinos">
+            <div class="hero-overlay">
+                <div class="hero-text">
+                    <span class="badge">Performance Máxima</span>
+                    <h2>Sua Planilha de Evolução</h2>
+                    <p>Encontre o plano ideal para seu objetivo, com metodologias validadas para força, hipertrofia ou condicionamento físico.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-grid">
+            <article class="workout-type-card">
+                <div class="card-image-top" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="card-body">
+                    <div class="icon-tag"><i class="fas fa-weight-hanging"></i></div>
+                    <h3>Programas de Força</h3>
+                    <p>Foco em hipertrofia e ganho de massa com progressão de carga planejada.</p>
+                    <ul class="workout-list">
+                        <li><i class="fas fa-calendar-day"></i> Divisão 4x por semana</li>
+                        <li><i class="fas fa-medal"></i> Foco em Compostos</li>
+                        <li><i class="fas fa-chart-line"></i> Progressão Automática</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="workout-type-card highlight">
+                <div class="card-image-top" style="background-image: url('https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="card-body">
+                    <div class="icon-tag"><i class="fas fa-bolt"></i></div>
+                    <h3>Treino Funcional</h3>
+                    <p>Melhore sua explosão, mobilidade e queima calórica com circuitos dinâmicos.</p>
+                    <ul class="workout-list">
+                        <li><i class="fas fa-stopwatch"></i> Circuitos HIIT</li>
+                        <li><i class="fas fa-child"></i> Foco em Mobilidade</li>
+                        <li><i class="fas fa-fire"></i> Alta Queima Calórica</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="workout-type-card">
+                <div class="card-image-top" style="background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="card-body">
+                    <div class="icon-tag"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Recuperação Ativa</h3>
+                    <p>Treinos de baixa intensidade para quem está voltando ou precisa de regeneração.</p>
+                    <ul class="workout-list">
+                        <li><i class="fas fa-spa"></i> Flexibilidade e Yoga</li>
+                        <li><i class="fas fa-bed"></i> Protocolos de Descanso</li>
+                        <li><i class="fas fa-water"></i> Hidratação Estratégica</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section class="callout-treinos">
+            <div class="callout-text">
+                <h3>Pronto para o próximo nível?</h3>
+                <p>O melhor treino é aquele que você consegue manter. Escolha o seu e vamos começar.</p>
+            </div>
+            <a href="dashboard.html" class="btn-primary">Ver Meus Treinos</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 <strong>My Fitness</strong>. Treino feito para sua melhor versão.</p>
+    </footer>
+
+    <script>
+        document.getElementById("logoutBtn").addEventListener("click", (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+</html>

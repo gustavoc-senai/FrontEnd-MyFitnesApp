@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Fitness | Sua Jornada Começa Aqui</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <i class="fas fa-dumbbell"></i>
+            <h1>My<span>Fitness</span></h1>
+        </div>
+        <nav id="mainNav" class="nav-menu">
+            </nav>
+    </div>
+</header>
+
+<main class="main-content">
+    <section class="hero">
+        <div class="hero-overlay">
+            <div class="hero-text">
+                <span class="badge">Performance & Saúde</span>
+                <h2 id="heroHeadline">Seja a sua melhor versão</h2>
+                <p id="welcomeMessage">Transforme sua rotina com treinos inteligentes, nutrição equilibrada e acompanhamento completo.</p>
+                <div class="hero-actions">
+                    <a href="dashboard.html" class="btn btn-primary" id="startButton">
+                        <i class="fas fa-rocket"></i> <span>Começar Agora</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="section-title">
+            <h2>Nossos Pilares</h2>
+            <p>Tudo o que você precisa para evoluir em um só lugar.</p>
+        </div>
+
+        <div class="features">
+            <article class="feature-card">
+                <div class="icon-box"><i class="fas fa-calendar-check"></i></div>
+                <h3>Treinos personalizados</h3>
+                <p>Planos ajustados ao seu nível e objetivo, com progressão baseada em dados.</p>
+                <a href="treinos.html" class="btn-text">Explorar treinos <i class="fas fa-arrow-right"></i></a>
+            </article>
+
+            <article class="feature-card">
+                <div class="icon-box"><i class="fas fa-apple-whole"></i></div>
+                <h3>Nutrição saudável</h3>
+                <p>Cardápios e orientações para manter uma alimentação que nutre seu corpo.</p>
+                <a href="nutricao.html" class="btn-text">Ver receitas <i class="fas fa-arrow-right"></i></a>
+            </article>
+
+            <article class="feature-card">
+                <div class="icon-box"><i class="fas fa-users"></i></div>
+                <h3>Comunidade</h3>
+                <p>Conecte-se com pessoas que buscam o mesmo que você e compartilhe conquistas.</p>
+                <a href="comunidade.html" class="btn-text">Entrar no grupo <i class="fas fa-arrow-right"></i></a>
+            </article>
+        </div>
+    </section>
+
+    <section id="calloutSection" class="callout">
+        <div class="callout-content">
+            <h3>Pronto para transformar sua vida?</h3>
+            <p>Junte-se a milhares de atletas e comece a monitorar sua evolução hoje mesmo.</p>
+            <a href="cadastro.html" class="btn btn-white">Criar Conta Gratuita</a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-bottom">
+        <p>&copy; 2026 <strong>My Fitness</strong>. Desenvolvido para sua evolução.</p>
+    </div>
+</footer>
+
+<script>
+const loggedUser = localStorage.getItem("userEmail");
+const loggedName = localStorage.getItem("userName");
+const welcomeMessage = document.getElementById("welcomeMessage");
+const heroHeadline = document.getElementById("heroHeadline");
+const startButton = document.getElementById("startButton");
+const mainNav = document.getElementById("mainNav");
+const calloutSection = document.getElementById("calloutSection");
+
+function renderNav() {
+    if (loggedUser) {
+        const firstName = loggedName || "Atleta";
+        heroHeadline.innerHTML = `Olá, <span>${firstName}</span>!`;
+        welcomeMessage.innerText = "Sua planilha de treinos está atualizada. Vamos bater a meta de hoje?";
+        startButton.innerHTML = `<i class="fas fa-chart-line"></i> Ir para o Painel`;
+        
+        // Esconde o callout de cadastro se já estiver logado
+        if(calloutSection) calloutSection.style.display = "none";
+
+        mainNav.innerHTML = `
+            <a href="home.html" class="active">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="treinos.html">Treinos</a>
+            <a href="nutricao.html">Nutrição</a>
+            <a href="comunidade.html">Comunidade</a>
+            <a href="#" id="logoutBtn" class="logout-link"><i class="fas fa-sign-out-alt"></i> Sair</a>
+        `;
+
+        document.getElementById("logoutBtn").addEventListener("click", logout);
+    } else {
+        mainNav.innerHTML = `
+            <a href="home.html" class="active">Home</a>
+            <a href="login.html">Login</a>
+            <a href="cadastro.html" class="nav-btn">Cadastrar</a>
+        `;
+        
+        // Proteção de rotas simples
+        document.querySelectorAll('.feature-card a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (!loggedUser) {
+                    e.preventDefault();
+                    alert('Por favor, faça login para acessar os recursos personalizados.');
+                    window.location.href = "login.html";
+                }
+            });
+        });
+    }
+}
+
+function logout(e) {
+    e.preventDefault();
+    if(confirm("Deseja realmente sair?")) {
+        localStorage.clear(); // Limpa tudo (token, nome, email)
+        window.location.href = "login.html";
+    }
+}
+
+renderNav();
+</script>
+
+</body>
+</html>

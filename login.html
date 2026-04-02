@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - My Fitness</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Login</h2>
+
+    <form id="loginForm">
+        <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="Email" required>
+        </div>
+
+        <div class="field">
+            <label for="password">Senha</label>
+            <input id="password" type="password" placeholder="Senha" required>
+        </div>
+
+        <button class="main-btn" type="submit">Entrar</button>
+    </form>
+
+    <a href="cadastro.html">Criar conta</a>
+
+    <p id="msg" class="msg"></p>
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+const msg = document.getElementById("msg");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const emailValue = emailInput.value.trim();
+    const passwordValue = passwordInput.value;
+    if (!emailValue || !passwordValue) {
+        msg.innerText = "Preencha email e senha.";
+        msg.style.color = "#e9475f";
+        return;
+    }
+
+    try {
+        const res = await fetch("http://localhost:8080/auth/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                email: emailValue,
+                password: passwordValue,
+            }),
+        });
+
+        if (res.ok) {
+            const body = await res.json();
+            const savedEmail = localStorage.getItem("userEmail");
+            const savedName = localStorage.getItem("userName");
+            
+            let firstName = emailValue.split('@')[0];
+            
+            if (savedEmail === emailValue && savedName) {
+                firstName = savedName;
+            }
+            localStorage.setItem("userName", firstName);
+            localStorage.setItem("userEmail", emailValue);
+            
+            if (body.token) {
+                localStorage.setItem("authToken", body.token);
+            }
+
+            msg.innerText = `Olá, ${firstName}! Login realizado. Redirecionando...`;
+            msg.style.color = "#2d8e3c";
+
+            setTimeout(() => {
+                window.location.href = "home.html";
+            }, 800);
+
+        } else {
+            msg.innerText = "E-mail ou senha incorretos.";
+            msg.style.color = "#e9475f";
+        }
+    } catch (error) {
+        msg.innerText = "Erro ao conectar com o servidor.";
+        msg.style.color = "#e9475f";
+        console.error("Erro no login:", error);
+    }
+});
+</script>
+
+</body>
+</html>
